@@ -54,11 +54,11 @@ export default function DeleteAccount() {
             </p>
             <p className="mt-3">
               <a
-                href="mailto:selim.douib@shutdiffusion.com?subject=Account%20Deletion%20Request"
+                href="mailto:contact@shutdiffusion.com?subject=Account%20Deletion%20Request"
                 className="underline font-semibold"
                 style={{ color: "var(--color-accent-light)" }}
               >
-                selim.douib@shutdiffusion.com
+                contact@shutdiffusion.com
               </a>
             </p>
             <p className="mt-3">
@@ -86,11 +86,11 @@ export default function DeleteAccount() {
             <p>
               If you have any questions about data deletion, please contact us at:{" "}
               <a
-                href="mailto:selim.douib@shutdiffusion.com"
+                href="mailto:contact@shutdiffusion.com"
                 className="underline"
                 style={{ color: "var(--color-accent-light)" }}
               >
-                selim.douib@shutdiffusion.com
+                contact@shutdiffusion.com
               </a>
             </p>
           </section>
