@@ -14,6 +14,7 @@ import { colors, fonts, fontSize, spacing, borderRadius } from '../config/theme'
 import type { ExploreStackParamList } from '../navigation/MainTabs';
 import { GlobalSearchOverlay } from '../components/search/GlobalSearchOverlay';
 import { NotificationBell } from '../components/ui/NotificationBell';
+import { DonationModal } from '../components/donation/DonationModal';
 
 type Nav = NativeStackNavigationProp<ExploreStackParamList>;
 
@@ -159,6 +160,7 @@ export function ShutDiffusionScreen() {
 
   const [selectedCountry, setSelectedCountry] = useState<string | null>(null);
   const [searchVisible, setSearchVisible] = useState(false);
+  const [donationVisible, setDonationVisible] = useState(false);
   const [cityLocation, setCityLocation] = useState<LocationValue>({});
   const [selectedDJ, setSelectedDJ] = useState<string | null>(null);
   const [showDJResults, setShowDJResults] = useState(false);
@@ -222,11 +224,11 @@ export function ShutDiffusionScreen() {
     <ScrollView ref={scrollViewRef} style={styles.container} contentContainerStyle={styles.content}>
       {/* Header */}
       <View style={styles.headerRow}>
-        <Text style={styles.title}>
-          {'SHUT '}
-          <Text style={styles.titleAccent}>DIFFUSION</Text>
-        </Text>
+        <Text style={styles.title}>SHUT</Text>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+          <Pressable onPress={() => setDonationVisible(true)} hitSlop={8}>
+            <Ionicons name="heart-outline" size={22} color={colors.textSecondary} />
+          </Pressable>
           <Pressable onPress={() => setSearchVisible(true)} hitSlop={8}>
             <Ionicons name="search-outline" size={22} color={colors.textSecondary} />
           </Pressable>
@@ -333,6 +335,7 @@ export function ShutDiffusionScreen() {
     </ScrollView>
 
     <GlobalSearchOverlay visible={searchVisible} onClose={() => setSearchVisible(false)} />
+    <DonationModal visible={donationVisible} onClose={() => setDonationVisible(false)} context="settings" />
     </>
   );
 }
