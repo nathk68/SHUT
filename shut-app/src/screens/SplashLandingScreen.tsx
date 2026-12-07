@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
   },
   planetWrapper: {
     position: 'absolute',
-    top: SCREEN_HEIGHT * 0.12,
+    top: SCREEN_HEIGHT * 0.18,
     left: 0,
     right: 0,
     height: SCREEN_HEIGHT * 0.45,
